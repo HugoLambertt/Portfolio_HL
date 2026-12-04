@@ -256,6 +256,25 @@ export const projects: Project[] = [
       'assets/ctf_htb_ynov/satelite_flag.png',
     ],
   },
+  {
+    id: 'aiephone',
+    codename: 'OP-06',
+    title: 'CTF National Ynov 2026 — Task Force « AïePhone »',
+    category: 'cyber',
+    description: "Enquête sur le casse d'une salle serveur, à partir du seul indice saisi : l'« AïePhone », un téléphone artisanal (ESP32, RP2350, élément sécurisé ATECC608B). Le pivot OSINT depuis ses données a permis de cartographier les 9 domaines des suspects, puis d'y exploiter injections SQL en série, forge de JWT alg:none, XSS stocké, XXE et injection de commande. 11 flags confirmés et un rapport d'enquête complet, jusqu'au volet financier de récupération des fonds.",
+    technologies: ['OSINT', 'SQLi', 'JWT', 'XSS', 'XXE', 'Command Injection', 'Hardware', 'Kali Linux'],
+    presentationLink: 'CTFNationalYnov2026.pdf',
+    gallery: [
+      'assets/ctf_natio_ynov/cartographie.png',
+      'assets/ctf_natio_ynov/forum_vecteurs.png',
+      'assets/ctf_natio_ynov/sqli_union.png',
+      'assets/ctf_natio_ynov/sqli_aveugle.png',
+      'assets/ctf_natio_ynov/kindher_dump.png',
+      'assets/ctf_natio_ynov/xss_ticket.png',
+      'assets/ctf_natio_ynov/telecom_flags.png',
+      'assets/ctf_natio_ynov/mtls_admin.png',
+    ],
+  },
 ];
 
 // Côté où apparaît l'emblème 3D de chaque projet (+1 droite, -1 gauche) ; le texte va de l'autre côté.

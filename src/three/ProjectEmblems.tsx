@@ -312,6 +312,106 @@ const Flag = ({ gallery }: { gallery: string[] }) => {
   );
 };
 
+/* OP-06 CTF NATIONAL YNOV : l'AïePhone, relié aux 9 domaines cartographiés */
+const AIEPHONE_DOMAINS = [
+  'one-more-thing', 'fnhack', '4chad', 'kind-her', 'bug-telecom', 'casinull', 'buy-bye-nance', 'terre-crepe', 'mistralzheimer',
+];
+
+const oledTexture = () => {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 128;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#020507';
+  ctx.fillRect(0, 0, 256, 128);
+  ctx.fillStyle = COLORS.accent;
+  ctx.textAlign = 'center';
+  ctx.font = '600 30px "JetBrains Mono", monospace';
+  ctx.fillText('AïePhone', 128, 50);
+  ctx.font = '400 18px "JetBrains Mono", monospace';
+  ctx.globalAlpha = 0.75;
+  ctx.fillText('11 FLAGS // 9 DOMAINS', 128, 92);
+  const tex = new CanvasTexture(c);
+  tex.colorSpace = SRGBColorSpace;
+  return tex;
+};
+
+const AiePhone = ({ z }: { z: number }) => {
+  const phone = useRef<Group>(null);
+  const net = useRef<Group>(null);
+  const near = useProximity(z, 4, 16);
+  const screen = useMemo(oledTexture, []);
+  useEffect(() => () => screen.dispose(), [screen]);
+  const nodes = useMemo(
+    () => AIEPHONE_DOMAINS.map((_, i) => {
+      const a = (i / AIEPHONE_DOMAINS.length) * Math.PI * 2;
+      return new Vector3(Math.cos(a) * 1.55, Math.sin(a) * 0.95, Math.sin(a * 3) * 0.15 - 0.3);
+    }),
+    [],
+  );
+  const links = useMemo(() => {
+    const g = new BufferGeometry();
+    const arr = new Float32Array(nodes.length * 6);
+    nodes.forEach((n, i) => arr.set([0, 0, 0, n.x, n.y, n.z], i * 6));
+    g.setAttribute('position', new BufferAttribute(arr, 3));
+    return g;
+  }, [nodes]);
+  useEffect(() => () => links.dispose(), [links]);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (phone.current) {
+      phone.current.rotation.y = Math.sin(t * 0.5) * 0.35;
+      phone.current.position.y = Math.sin(t * 1.2) * 0.04;
+    }
+    if (net.current) {
+      net.current.scale.setScalar(0.35 + ease(near()) * 0.65);
+      net.current.rotation.z = t * 0.06;
+    }
+  });
+
+  return (
+    <group>
+      <group ref={phone} rotation={[0, 0, 0.08]}>
+        <mesh>
+          <boxGeometry args={[0.62, 1.15, 0.08]} />
+          <meshStandardMaterial color="#1a1f25" metalness={0.7} roughness={0.3} envMapIntensity={2} />
+        </mesh>
+        <mesh position={[0, 0.3, 0.041]}>
+          <planeGeometry args={[0.5, 0.25]} />
+          <meshBasicMaterial map={screen} toneMapped={false} />
+        </mesh>
+        {Array.from({ length: 12 }, (_, i) => (
+          <mesh key={i} position={[((i % 3) - 1) * 0.15, -0.04 - Math.floor(i / 3) * 0.11, 0.045]}>
+            <boxGeometry args={[0.11, 0.075, 0.02]} />
+            <meshStandardMaterial color="#2b333b" emissive={COLORS.accent} emissiveIntensity={i === 4 ? 0.8 : 0.08} roughness={0.5} />
+          </mesh>
+        ))}
+      </group>
+      <group ref={net}>
+        <lineSegments geometry={links}>
+          <lineBasicMaterial color={COLORS.accent} transparent opacity={0.3} />
+        </lineSegments>
+        {nodes.map((n, i) => (
+          <group key={AIEPHONE_DOMAINS[i]} position={n}>
+            <mesh>
+              <sphereGeometry args={[0.045, 16, 12]} />
+              <meshBasicMaterial color={COLORS.accent} toneMapped={false} />
+            </mesh>
+            <Label
+              lines={[{ text: AIEPHONE_DOMAINS[i], size: 22, color: COLORS.muted, mono: true }]}
+              width={320}
+              height={0.09}
+              position={[0, -0.12, 0]}
+              align="center"
+            />
+          </group>
+        ))}
+      </group>
+    </group>
+  );
+};
+
 export default function ProjectEmblems() {
   return (
     <>
@@ -325,6 +425,7 @@ export default function ProjectEmblems() {
               {project.id === 'bellatrix' && <Orion />}
               {project.id === 'forensic' && <HardDrive z={p.z} />}
               {project.id === 'htb-ynov' && <Flag gallery={project.gallery ?? []} />}
+              {project.id === 'aiephone' && <AiePhone z={p.z} />}
               <Label
                 lines={[{ text: `${project.codename} // ${project.category === 'web' ? 'WEB' : 'CYBER'}`, size: 26, color: COLORS.accent, mono: true, weight: 600 }]}
                 width={480}
