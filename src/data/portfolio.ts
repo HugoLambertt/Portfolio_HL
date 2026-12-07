@@ -198,6 +198,8 @@ export type Project = {
   presentationLink?: string;
   certificateLink?: string;
   gallery?: string[];
+  // Photos de l'événement (prises par les organisateurs), affichées avant les captures.
+  photos?: { src: string; caption: string }[];
 };
 
 export const projects: Project[] = [
@@ -264,6 +266,12 @@ export const projects: Project[] = [
     description: "Enquête sur le casse d'une salle serveur, à partir du seul indice saisi : l'« AïePhone », un téléphone artisanal (ESP32, RP2350, élément sécurisé ATECC608B). Le pivot OSINT depuis ses données a permis de cartographier les 9 domaines des suspects, puis d'y exploiter injections SQL en série, forge de JWT alg:none, XSS stocké, XXE et injection de commande. 11 flags confirmés et un rapport d'enquête complet, jusqu'au volet financier de récupération des fonds.",
     technologies: ['OSINT', 'SQLi', 'JWT', 'XSS', 'XXE', 'Command Injection', 'Hardware', 'Kali Linux'],
     presentationLink: 'CTFNationalYnov2026.pdf',
+    photos: [
+      { src: 'assets/ctf_natio_ynov/photo_briefing.jpeg', caption: "Briefing d'ouverture en amphithéâtre" },
+      { src: 'assets/ctf_natio_ynov/photo_kit.jpeg', caption: 'Le kit de mission remis à chaque équipe' },
+      { src: 'assets/ctf_natio_ynov/photo_equipes.jpeg', caption: 'Les équipes en pleine investigation' },
+      { src: 'assets/ctf_natio_ynov/photo_aiephone.jpeg', caption: "L'« AïePhone », l'indice saisi, en main" },
+    ],
     gallery: [
       'assets/ctf_natio_ynov/cartographie.png',
       'assets/ctf_natio_ynov/forum_vecteurs.png',
