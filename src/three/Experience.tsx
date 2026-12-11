@@ -8,7 +8,7 @@ import Room from './Room';
 import Cyberspace from './Cyberspace';
 import { COLORS } from './layout';
 
-// Brouillard serré autour des écrans, plus profond dans le cyberespace ; reflets doux pour les métaux.
+// Brouillard léger dans la chambre, plus profond dans le cyberespace ; reflets doux pour les métaux.
 const Atmosphere = () => {
   const { gl, scene, camera } = useThree();
 
@@ -42,7 +42,8 @@ export default function Experience({ lowPower }: { lowPower: boolean }) {
       <Canvas
         dpr={lowPower ? [1, 1.25] : [1, 1.75]}
         gl={{ antialias: lowPower, powerPreference: 'high-performance', stencil: false }}
-        camera={{ fov: 42, near: 0.03, far: 140, position: [2.1, 1.7, 2.3] }}
+        shadows={!lowPower}
+        camera={{ fov: 42, near: 0.01, far: 140, position: [1.55, 1.7, 2.55] }}
         onCreated={({ gl }) => {
           gl.toneMapping = ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.05;
@@ -50,7 +51,7 @@ export default function Experience({ lowPower }: { lowPower: boolean }) {
       >
         <Atmosphere />
         <CameraRig />
-        <Room />
+        <Room shadows={!lowPower} />
         <Cyberspace lowPower={lowPower} />
         {!lowPower && (
           <EffectComposer multisampling={4}>

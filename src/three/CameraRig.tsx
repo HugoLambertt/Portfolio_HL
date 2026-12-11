@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { CatmullRomCurve3, PerspectiveCamera, Vector3 } from 'three';
 import { scrollState, subscribeAnchors } from './scroll';
-import { ROOM, SHOTS, Shot } from './layout';
+import { SHOTS, Shot } from './layout';
 
 const UP = new Vector3(0, 1, 0);
 
@@ -51,8 +51,8 @@ export default function CameraRig() {
     c.pos.getPoint(u, tmp.pos);
     c.look.getPoint(u, tmp.look);
 
-    // Léger parallaxe à la souris, atténué quand la caméra traverse l'écran.
-    const nearScreen = Math.min(1, Math.abs(tmp.pos.z - ROOM.screen.z) / 0.8);
+    // Léger parallaxe à la souris, atténué en gros plan (mini-PC, puce).
+    const nearScreen = Math.min(1, tmp.pos.distanceTo(tmp.look) / 1.6);
     tmp.right.subVectors(tmp.look, tmp.pos).normalize().cross(UP).normalize();
     tmp.pos.addScaledVector(tmp.right, scrollState.pointer.x * 0.12 * nearScreen);
     tmp.pos.y += scrollState.pointer.y * 0.06 * nearScreen;

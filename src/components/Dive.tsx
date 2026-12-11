@@ -1,7 +1,7 @@
 import { useStickyProgress } from '@/three/quality';
 import { Anchor } from './Chapter';
 
-// Transition : la caméra plonge dans l'écran central et entre dans le réseau.
+// Transition : le capot du mini-PC s'ouvre, la caméra plonge dans la puce et entre dans le réseau.
 export default function Dive() {
   const p = useStickyProgress(1);
   const opacity = Math.min(1, p * 4) * Math.min(1, (1 - p) * 4);
