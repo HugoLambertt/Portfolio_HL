@@ -1,8 +1,9 @@
 import { Vector3 } from 'three';
 import { projectSide, projects, timeline } from '@/data/portfolio';
+import { CHIP, PC } from './intro';
 
-// Plan du monde 3D. Le poste de l'intro est à l'origine, l'écran central fait face à +z ;
-// le « cyberespace » s'étend derrière l'écran, vers -z.
+// Plan du monde 3D. La chambre du hacker est à l'origine, l'écran fait face à +z ;
+// le « cyberespace » s'étend derrière le mur du fond, vers -z. On y entre en plongeant dans la puce du mini-PC.
 
 export const COLORS = {
   bg: '#05080b',
@@ -15,7 +16,7 @@ export const COLORS = {
 };
 
 export const ROOM = {
-  screen: { x: 0, y: 1.12, z: -0.47, w: 0.62, h: 0.36 },
+  screen: { x: 0, y: 1.15, z: -0.5, w: 0.76, h: 0.43 },
 };
 
 export const TIMELINE_NODES = timeline.map(
@@ -37,12 +38,14 @@ export type Shot = { pos: Vector3; focus: Vector3; side?: number; lateral?: numb
 const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 export const SHOTS: Record<string, Shot> = {
-  'hero-0': { portraitDrop: 0.18, pos: v(2.1, 1.7, 2.3), focus: v(0, 1.05, -0.45), side: 1, lateral: 0.7 },
-  'hero-1': { portraitDrop: 0.18, pos: v(1.45, 1.4, 1.55), focus: v(0, 1.1, -0.45), side: 1, lateral: 0.55 },
-  'hero-2': { portraitDrop: 0.18, pos: v(1.2, 1.3, 1.4), focus: v(0, 1.12, -0.45), side: 1, lateral: 0.62 },
-  'hero-3': { portraitDrop: 0.18, pos: v(0.85, 1.22, 1.0), focus: v(0, 1.12, -0.45), side: 1, lateral: 0.5 },
-  'dive-0': { pos: v(0.26, 1.16, 0.0), focus: v(0, 1.12, -0.47) },
-  'dive-1': { pos: v(0, 1.12, -0.28), focus: v(0, 1.12, -2) },
+  // Plan large de la pièce, puis approche par-dessus l'épaule jusqu'au mini-PC.
+  'hero-0': { portraitDrop: 0.16, pos: v(1.55, 1.7, 2.55), focus: v(-0.15, 1.0, -0.35), side: 1, lateral: 0.75 },
+  'hero-1': { portraitDrop: 0.16, pos: v(0.85, 1.5, 1.45), focus: v(-0.05, 1.05, -0.4), side: 1, lateral: 0.5 },
+  'hero-2': { portraitDrop: 0.24, pos: v(-0.55, 1.6, 0.85), focus: v(-0.3, 0.82, -0.2), side: 1, lateral: 0.22 },
+  'hero-3': { portraitDrop: 0.42, pos: v(-0.66, 1.0, 0.24), focus: v(-0.6, 0.78, -0.2), side: 1, lateral: 0.1 },
+  // Le capot s'ouvre, puis la caméra descend à la verticale sur la puce.
+  'dive-0': { portraitDrop: 0.2, pos: v(PC.pos.x + 0.05, 1.08, 0.3), focus: v(PC.pos.x, 0.82, -0.22) },
+  'dive-1': { pos: v(CHIP.x, 0.84, CHIP.z + 0.01), focus: v(CHIP.x, 0.755, CHIP.z - 0.003) },
   'dive-2': { pos: v(0, 1.45, -3.4), focus: v(0, 1.55, -10) },
   'about-bio': { pos: v(0, 1.95, -5.2), focus: v(0.6, 1.6, -13), side: 1 },
   ...Object.fromEntries(
@@ -65,6 +68,7 @@ export const SHOTS: Record<string, Shot> = {
     ]),
   ),
   exfil: { pos: v(0, 1.3, -5), focus: v(0, 1.2, -20) },
-  'contact-gate': { pos: v(0, 1.13, -0.15), focus: v(0, 1.12, -3) },
-  'contact-0': { portraitDrop: 0.15, pos: v(0.9, 1.55, 1.45), focus: v(-0.05, 1.05, -0.45), side: 1, lateral: 0.6 },
+  // Retour : on ressort de la puce et la caméra recule dans la pièce.
+  'contact-gate': { pos: v(CHIP.x, 0.84, CHIP.z + 0.01), focus: v(CHIP.x, 0.755, CHIP.z - 0.003) },
+  'contact-0': { portraitDrop: 0.15, pos: v(1.2, 1.62, 1.95), focus: v(-0.1, 1.0, -0.35), side: 1, lateral: 0.6 },
 };

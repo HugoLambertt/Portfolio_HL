@@ -43,7 +43,7 @@ export default function Contact() {
 
   return (
     <section id="contact" data-chapter="contact" className="relative">
-      {/* Exfiltration : la caméra remonte le réseau et ressort par l'écran */}
+      {/* Exfiltration : la caméra remonte le réseau et ressort par la puce du mini-PC */}
       <div data-transit className="relative h-[90svh]">
         <Anchor name="exfil" at="0%" />
         <Anchor name="contact-gate" at="70%" />
