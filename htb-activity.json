@@ -1,7 +1,7 @@
 {
   "stats": {
     "name": "Durrty",
-    "rank": 1004,
+    "rank": 996,
     "rank_text": "Script Kiddie",
     "points": 5,
     "root_owns": 0,
@@ -1110,5 +1110,5 @@
       "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/a35bf52b-5a7e-4934-8115-fff7a5e3de5d-1796228981.png"
     }
   ],
-  "updated_at": "2026-12-10T22:10:34.821Z"
+  "updated_at": "2026-12-11T23:01:55.473Z"
 }
